@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>White Flashes</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: #000000;
+    }
+    .flash {
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    async function runFlashes(count = 5, flashMs = 80, gapMs = 140) {
+      for (let i = 0; i < count; i++) {
+        document.body.classList.add("flash");
+        await sleep(flashMs);
+        document.body.classList.remove("flash");
+        if (i < count - 1) {
+          await sleep(gapMs);
+        }
+      }
+    }
+
+    runFlashes(5, 80, 140);
+  </script>
+</body>
+</html>
